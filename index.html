@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راد جیومتری | RAD Geometry — مرجع تخصصی هندسه فریم و بایک‌فیت</title>
+  <!-- فونت فارسی وزیرمتن از Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- کتابخانه Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            red: {100:'#fde3e8',200:'#fbc4cf',300:'#f795a7',400:'#ee5c77',500:'#da2c4e',600:'#c01d40',700:'#a91737',800:'#8f1430',900:'#6f1129',950:'#4a0e1f'},
+            rad: {
+              black: '#09090b',
+              dark: '#121215',
+              card: '#18181b',
+              border: '#27272a',
+              crimson: '#a91737',
+              red: '#c01d40',
+              bright: '#da2c4e',
+              silver: '#e4e4e7',
+              muted: '#a1a1aa'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    /* اسکرول‌بار سفارشی منطبق با پالت راد */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a91737;
+    }
+    /* اعداد هم‌عرض برای خوانایی دقیق جدول هندسه */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* تنظیمات مخصوص چاپ و خروجی PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #09090b !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #d4d4d8 !important;
+        box-shadow: none !important;
+        color: #09090b !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #d4d4d8 !important;
+        padding: 6px 8px !important;
+        color: #09090b !important;
+        background: #ffffff !important;
+      }
+      th {
+        background-color: #f4f4f5 !important;
+        font-weight: bold !important;
+      }
+      @page {
+        size: landscape;
+        margin: 1cm;
+      }
+    }
+  </style>
+<style>
+html.light body{background:#faf7f8!important;color:#27181c!important}
+html.light [class*="bg-[#121215]"],html.light [class*="bg-[#18181b]"],html.light [class*="bg-[#14080b]"]{background-color:#fff!important}
+html.light [class*="bg-[#09090b]"],html.light [class*=" bg-zinc-8"],html.light [class*=" bg-zinc-9"]{background-color:#f4eef0!important}
+html.light [class*="border-zinc-"]{border-color:#e3d6da!important}
+html.light .divide-y > *{border-color:#eadfe2!important}
+html.light .text-white,html.light .text-zinc-100,html.light .text-zinc-200,html.light .text-zinc-300{color:#2a1b20!important}
+html.light .text-zinc-400,html.light .text-zinc-500{color:#6e5a60!important}
+html.light .text-red-100,html.light .text-red-200,html.light .text-red-300,html.light .text-red-400{color:#a91737!important}
+html.light [class*=" bg-red-950"]{background-color:#fce8ec!important}
+html.light [class*=" bg-red-900/"]{background-color:#f7d5dd!important}
+html.light [class~="bg-red-700"],html.light [class~="bg-red-700"] *,html.light [class~="bg-red-800"] .text-white,html.light .from-red-800{color:#fff!important}
+html.light input,html.light select,html.light textarea{color:#2a1b20!important}
+html.light .hover\:bg-zinc-800:hover,html.light [class*="hover:bg-zinc-800"]:hover{background-color:#eee3e6!important}
+html.light ::-webkit-scrollbar-track{background:#faf7f8}
+html.light #frame-overlay-svg [stroke="#27272a"]{stroke:#e7dde0}
+</style>
+<script>function setTheme(t){const c=document.documentElement.classList;c.remove("light","navy");if(t!=="dark")c.add(t);try{localStorage.setItem("rad_theme",t)}catch(e){}}
+try{setTheme(localStorage.getItem("rad_theme")||"dark")}catch(e){}
+addEventListener("DOMContentLoaded",()=>{try{document.getElementById("theme-select").value=localStorage.getItem("rad_theme")||"dark"}catch(e){}})</script>
+<style>
+html.navy body{background:#020617!important;color:#f1f5f9!important}
+html.navy [class*="bg-[#121215]"],html.navy [class*="bg-[#18181b]"],html.navy [class*="bg-[#14080b]"],html.navy [class*=" bg-zinc-9"]{background-color:#0f172a!important}
+html.navy [class*="bg-[#09090b]"]{background-color:#020617!important}
+html.navy [class*=" bg-zinc-8"],html.navy [class*="hover:bg-zinc-800"]:hover{background-color:#1e293b!important}
+html.navy [class*="border-zinc-"],html.navy [class*="border-red-"]{border-color:#334155!important}
+html.navy .divide-y > *{border-color:#1e293b!important}
+html.navy .text-zinc-300{color:#cbd5e1!important}
+html.navy .text-zinc-400,html.navy .text-zinc-500{color:#94a3b8!important}
+html.navy .text-red-100,html.navy .text-red-200,html.navy .text-red-300,html.navy .text-red-400,html.navy .text-red-500{color:#34d399!important}
+html.navy [class*=" bg-red-950"],html.navy [class*=" bg-red-900/"]{background-color:rgba(16,185,129,.12)!important}
+html.navy [class~="bg-red-700"],html.navy [class~="bg-red-800"],html.navy [class~="bg-red-500"]{background-color:#059669!important;color:#fff}
+html.navy .from-red-600{background-image:linear-gradient(#10b981,#0f766e)!important}
+html.navy ::-webkit-scrollbar-track{background:#0f172a}
+html.navy #frame-overlay-svg [stroke="#27272a"]{stroke:#1e293b}
+html.navy #frame-overlay-svg [fill="#da2c4e"]{fill:#f59e0b}
+</style>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col selection:bg-red-700 selection:text-white">
+
+  <!-- نوار ابزار و هدر اصلی -->
+  <header class="bg-[#121215]/95 backdrop-blur-md border-b border-zinc-800/90 sticky top-0 z-40 no-print shadow-lg shadow-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- لوگوی رسمی راد (RAD - Ride Analysis Dynamic) و عنوان -->
+        <div class="flex items-center gap-3.5">
+          <!-- نشان رسمی بدون تغییر فرم + دکمه جایگزینی مستقیم فایل تصویر لوگو -->
+          <div class="relative group bg-white rounded-2xl px-3 py-1.5 shadow-md shadow-red-950/40 border border-zinc-300 shrink-0 flex items-center justify-center" title="RAD — Ride Analysis Dynamic">
+            <img class="rad-logo h-16 w-auto" alt="لوگوی RAD" />
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white">
+                راد جیومتری <span class="text-red-500 font-extrabold text-base sm:text-lg">| RAD Geometry</span>
+              </h1>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-950/70 text-red-300 border border-red-800/60">
+                مرجع تخصصی بایک‌فیت و هندسه فریم
+              </span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">
+              تحلیل مهندسی زاویه لوله پیشانی (HTA)، استک، ریچ، Trail و مقایسه بیومکانیک فریم‌ها (بر پایه Geometry Geeks)
+            </p>
+          </div>
+        </div>
+
+        <!-- دکمه‌های عملیاتی سریع -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="theme-select" aria-label="انتخاب تم" onchange="setTheme(this.value)" class="px-3 py-2 rounded-xl bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs sm:text-sm font-bold cursor-pointer"><option value="dark">تم زرشکی تیره</option><option value="light">تم روشن</option><option value="navy">تم سرمه‌ای زمردی</option></select>
+          <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-red-950/50 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            افزودن مدل جدید
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            خروجی PDF / چاپ
+          </button>
+          <button onclick="exportDataJSON()" title="ذخیره پشتیبان دیتابیس" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-medium transition cursor-pointer">
+            <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            بکاپ JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- تب‌های ناوبری اصلی -->
+      <nav class="flex items-center gap-2 mt-3.5 pt-3 border-t border-zinc-800/80 overflow-x-auto">
+        <button id="tab-btn-directory" onclick="switchTab('directory')" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-red-950/60 text-red-300 border border-red-700/60 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          بانک اطلاعات و زاویه پیشانی
+          <span id="total-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-red-800/50 text-zinc-100 tabular-nums">0</span>
+        </button>
+
+        <button id="tab-btn-compare" onclick="switchTab('compare')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-800/70 border border-transparent cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          مقایسه کنار هم و نمودار فریم
+          <span id="compare-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-zinc-800 text-zinc-200 border border-zinc-700 tabular-nums">0 / 4</span>
+        </button>
+
+        <button id="tab-btn-tools" onclick="switchTab('tools')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-800/70 border border-transparent cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          ماشین‌حساب Trail و واژه‌نامه بایک‌فیت
+        </button>
+
+        <button id="tab-btn-source" onclick="switchTab('source')" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap text-zinc-400 border border-transparent cursor-pointer">منبع و برندها</button>
+
+        <button id="tab-btn-about" onclick="switchTab('about')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-800/70 border border-transparent cursor-pointer">
+          <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          درباره راد و اعضای تیم
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- هدر مخصوص نسخه چاپی (PDF) -->
+  <div class="hidden print-only mb-4 pb-3 border-b-2 border-zinc-900 px-4 pt-2">
+    <div class="flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img class="rad-logo h-16 w-auto" alt="لوگوی RAD" />
+        <div>
+          <h1 class="text-xl font-black text-zinc-950">گزارش جامع هندسه دوچرخه و بایک‌فیت — راد جیومتری (RAD Geometry)</h1>
+          <p class="text-xs text-zinc-600">مرجع مهندسی تحلیل بیومکانیک و هندسه فریم (Ride Analysis Dynamic)</p>
+        </div>
+      </div>
+      <div class="text-left text-xs text-zinc-600" id="print-date"></div>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی اپلیکیشن -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- نوار اعلان (Toast Message Box) -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300 no-print">
+      <div class="bg-[#18181b] border border-red-600/60 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+        <span id="toast-message">پیام سیستم</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- تب اول: بانک اطلاعات، جستجو و فیلتر زاویه پیشانی -->
+    <!-- ===================================================================== -->
+    <section id="view-directory" class="space-y-6">
+
+      <!-- کارت آمار سریع و خلاصه تحلیلی -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+        <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-1 h-full bg-red-700"></div>
+          <div class="text-xs text-zinc-400">تعداد برندهای تحت پوشش</div>
+          <div class="text-2xl font-extrabold text-white mt-1 tabular-nums"><span id="stat-brands"></span></div>
+          <div class="text-[11px] text-red-400 mt-1">Giant, Scott, Liv, Trek, Cube, Cervélo...</div>
+        </div>
+        <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-1 h-full bg-zinc-400"></div>
+          <div class="text-xs text-zinc-400">بازه زاویه پیشانی (جاده / آیرو)</div>
+          <div class="text-2xl font-extrabold text-red-400 mt-1 tabular-nums">71.0° – 73.8°</div>
+          <div class="text-[11px] text-zinc-400 mt-1">هرچه عدد بزرگ‌تر = فرمان تیزتر و چابک‌تر</div>
+        </div>
+        <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-1 h-full bg-red-800"></div>
+          <div class="text-xs text-zinc-400">بازه زاویه پیشانی (استقامتی / گراول)</div>
+          <div class="text-2xl font-extrabold text-zinc-100 mt-1 tabular-nums">70.0° – 72.5°</div>
+          <div class="text-[11px] text-zinc-400 mt-1">تعادل بیشتر در سرعت بالا و جاده ناهموار</div>
+        </div>
+        <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-1 h-full bg-zinc-600"></div>
+          <div class="text-xs text-zinc-400">بازه زاویه پیشانی (کوهستان XC/Trail)</div>
+          <div class="text-2xl font-extrabold text-zinc-300 mt-1 tabular-nums">66.0° – 69.5°</div>
+          <div class="text-[11px] text-zinc-400 mt-1">پایداری حداکثری در شیب‌های تند</div>
+        </div>
+      </div>
+
+      <!-- پنل جستجو و فیلترهای پیشرفته -->
+      <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- جستجوی متنی -->
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">جستجوی سریع برند، مدل یا سایز</label>
+            <div class="relative">
+              <input type="text" id="search-input" oninput="applyFilters()" placeholder="مثلاً: TCR, Madone, Dogma, Tarmac, 54, M..." class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-zinc-500 outline-none transition" />
+              <svg class="w-4 h-4 text-zinc-400 absolute right-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- فیلتر دسته‌بندی کاربری -->
+          <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">کاربری دوچرخه (Category)</label>
+            <select id="category-filter" onchange="applyFilters()" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl py-2.5 px-3.5 text-sm text-white outline-none transition">
+              <option value="ALL">همه کاربری‌ها (جاده، آیرو، استقامتی، گراول، کوهستان)</option>
+              <option value="جاده مسابقه‌ای">جاده مسابقه‌ای (Road Race / All-Round)</option>
+              <option value="آیرودینامیک">آیرودینامیک (Aero Road)</option>
+              <option value="استقامتی">استقامتی (Endurance)</option>
+              <option value="گراول">گراول (Gravel / All-Road)</option>
+              <option value="کوهستان">کوهستان (MTB XC / Trail)</option>
+            </select>
+          </div>
+
+          <!-- فیلتر بازه زاویه پیشانی -->
+          <div class="md:col-span-3">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">فیلتر زاویه پیشانی (Head Angle)</label>
+            <select id="hta-filter" onchange="applyFilters()" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl py-2.5 px-3.5 text-sm text-white outline-none transition">
+              <option value="ALL">همه زوایا (66° تا 74°)</option>
+              <option value="STEEP">تیز و مسابقه‌ای (≥ 73.0°)</option>
+              <option value="BALANCED">متعادل جاده (72.0° تا 72.9°)</option>
+              <option value="RELAXED">باز و استقامتی / گراول (70.0° تا 71.9°)</option>
+              <option value="MTB">کوهستان (< 70.0°)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- دکمه‌های فیلتر برند (12 برند) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-zinc-400">انتخاب برند (Brand Filter):</span>
+            <button onclick="resetFilters()" class="text-xs text-red-400 hover:text-red-300 underline cursor-pointer">پاک کردن همه فیلترها</button>
+          </div>
+          <div id="brand-pills" class="flex flex-wrap gap-1.5">
+            <!-- دکمه‌های برند توسط جاوااسکریپت ساخته می‌شوند -->
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول جامع هندسه -->
+      <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl overflow-hidden shadow-xl print-card">
+        <div class="px-4 py-3 bg-[#18181b] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="text-xs sm:text-sm text-zinc-300">
+            نمایش <span id="visible-count" class="font-bold text-red-400 tabular-nums">0</span> رکورد از دیتابیس راد جیومتری
+            <span class="text-zinc-600 mx-1">|</span>
+            <span class="text-xs text-zinc-400">برای مرتب‌سازی روی عنوان ستون‌ها کلیک کنید</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-red-400"><span class="w-2 h-2 rounded-full bg-red-500"></span> زاویه پیشانی (HTA)</span>
+            <span class="inline-flex items-center gap-1.5 text-zinc-300"><span class="w-2 h-2 rounded-full bg-zinc-300"></span> نسبت Stack/Reach</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="bg-[#09090b] text-zinc-300 text-xs border-b border-zinc-800 select-none">
+                <th class="py-3.5 px-3 text-center no-print w-16">مقایسه</th>
+                <th onclick="sortBy('brand')" class="py-3.5 px-3 cursor-pointer hover:text-red-400 transition">برند ↕</th>
+                <th onclick="sortBy('model')" class="py-3.5 px-3 cursor-pointer hover:text-red-400 transition">مدل و سری ↕</th>
+                <th onclick="sortBy('category')" class="py-3.5 px-3 cursor-pointer hover:text-red-400 transition">کاربری ↕</th>
+                <th onclick="sortBy('size')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">سایز ↕</th>
+                <th onclick="sortBy('hta')" class="py-3.5 px-3 text-center cursor-pointer bg-red-950/35 text-red-300 hover:text-red-200 transition font-extrabold">
+                  زاویه پیشانی (HTA) ↕
+                </th>
+                <th onclick="sortBy('sta')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">زاویه زین (STA) ↕</th>
+                <th onclick="sortBy('stack')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">Stack (mm) ↕</th>
+                <th onclick="sortBy('reach')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">Reach (mm) ↕</th>
+                <th onclick="sortBy('str')" class="py-3.5 px-3 text-center cursor-pointer hover:text-white transition">نسبت S/R ↕</th>
+                <th onclick="sortBy('rake')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">Rake دوشاخ ↕</th>
+                <th onclick="sortBy('trail')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">Trail (mm) ↕</th>
+                <th onclick="sortBy('wheelbase')" class="py-3.5 px-3 text-center cursor-pointer hover:text-red-400 transition">فاصله محوری ↕</th>
+              </tr>
+            </thead>
+            <tbody id="bikes-table-body" class="divide-y divide-zinc-800/70 text-sm">
+              <!-- ردیف‌های جدول با جاوااسکریپت رندر می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- تب دوم: مقایسه کنار هم و نمودار بصری هندسه فریم -->
+    <!-- ===================================================================== -->
+    <section id="view-compare" class="hidden space-y-6">
+      <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">مقایسه مهندسی کنار هم (تا ۴ دوچرخه هم‌زمان)</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              اختلاف زوایا و ابعاد نسبت به دوچرخه اول (ستون مبنا) به صورت خودکار محاسبه و نمایش داده می‌شود.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <select id="quick-add-compare" onchange="addCompareFromSelect(this)" class="bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none max-w-xs">
+              <option value="">+ افزودن سریع مدل به مقایسه...</option>
+            </select>
+            <button onclick="clearCompare()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 text-red-300 border border-red-800/60 text-xs font-semibold transition cursor-pointer">
+              پاک کردن لیست
+            </button>
+          </div>
+        </div>
+
+        <!-- جایگاه نمایش جدول مقایسه -->
+        <div id="compare-container" class="mt-5">
+          <!-- توسط جاوااسکریپت پر می‌شود -->
+        </div>
+      </div>
+
+      <!-- نمودار بصری هم‌پوشانی هندسه فریم (SVG Overlay Diagram) -->
+      <div id="svg-overlay-card" class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 hidden print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-white">شبیه‌سازی بصری هم‌پوشانی هندسه فریم‌ها (مرکز محور BB مشترک)</h3>
+            <p class="text-xs text-zinc-400">مقایسه بصری شیب لوله پیشانی (HTA)، ارتفاع Stack و کشیدگی Reach دوچرخه‌های انتخاب‌شده</p>
+          </div>
+          <div id="svg-legend" class="flex flex-wrap gap-3 text-xs"></div>
+        </div>
+        <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-4 flex justify-center overflow-x-auto">
+          <svg id="frame-overlay-svg" width="680" height="360" viewBox="0 0 680 360" class="max-w-full h-auto"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- تب سوم: ماشین‌حساب Trail و واژه‌نامه تخصصی بایک‌فیت -->
+    <!-- ===================================================================== -->
+    <section id="view-tools" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- ماشین‌حساب محاسبه Trail -->
+        <div class="lg:col-span-5 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 space-y-5 print-card">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              ماشین‌حساب دقیق Trail و رفتار فرمان
+            </h2>
+            <p class="text-xs text-zinc-400 mt-1">
+              محاسبه دنباله‌روی چرخ جلو بر اساس زاویه لوله پیشانی، Rake دوشاخ و سایز تایر
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label class="font-semibold text-zinc-300">زاویه لوله پیشانی (Head Tube Angle)</label>
+                <span id="calc-hta-val" class="font-bold text-red-400 tabular-nums">73.0°</span>
+              </div>
+              <input type="range" id="calc-hta" min="64" max="75" step="0.1" value="73.0" oninput="updateTrailCalc()" class="w-full accent-red-600 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-zinc-500 mt-0.5">
+                <span>64° (کوهستان دانهیل)</span>
+                <span>71° (استقامتی)</span>
+                <span>73.5° (جاده مسابقه‌ای)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label class="font-semibold text-zinc-300">انحراف دوشاخ (Fork Rake / Offset)</label>
+                <span id="calc-rake-val" class="font-bold text-zinc-200 tabular-nums">45 mm</span>
+              </div>
+              <input type="range" id="calc-rake" min="35" max="55" step="1" value="45" oninput="updateTrailCalc()" class="w-full accent-zinc-300 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-zinc-500 mt-0.5">
+                <span>35 mm</span>
+                <span>45 mm (استاندارد جاده)</span>
+                <span>55 mm (گراول / MTB)</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">سایز چرخ و تایر (Wheel + Tire Size)</label>
+              <select id="calc-tire" onchange="updateTrailCalc()" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                <option value="678">700x25c (قطر موثر 678 mm)</option>
+                <option value="684" selected>700x28c (قطر موثر 684 mm - استاندارد مدرن)</option>
+                <option value="692">700x32c (قطر موثر 692 mm - استقامتی)</option>
+                <option value="708">700x40c (قطر موثر 708 mm - گراول)</option>
+                <option value="736">29x2.25 MTB (قطر موثر 736 mm - کوهستان)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- خروجی محاسبه‌گر -->
+          <div class="bg-[#09090b] border border-zinc-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400">مقدار Trail محاسبه‌شده:</span>
+              <span id="calc-trail-result" class="text-2xl font-black text-red-400 tabular-nums">57.4 mm</span>
+            </div>
+            <div class="pt-2 border-t border-zinc-800/80">
+              <div class="text-xs font-semibold text-zinc-300 mb-1">تحلیل مهندسی رفتار فرمان:</div>
+              <p id="calc-handling-desc" class="text-xs leading-relaxed text-zinc-200">
+                فرمان‌پذیری کاملاً متعادل و مسابقه‌ای (بازه طلایی ۵۵ تا ۶۰ میلی‌متر برای جاده). واکنش سریع در پیچ‌ها همراه با پایداری مطمئن در سرعت بالا.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- واژه‌نامه جامع بایک‌فیت و هندسه Geometry Geeks -->
+        <div class="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 space-y-4 print-card">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-lg font-extrabold text-white">واژه‌نامه تخصصی هندسه دوچرخه (راهنمای راد جیومتری)</h2>
+            <p class="text-xs text-zinc-400 mt-1">ترجمه دقیق پارامترهای مرجع Geometry Geeks و تأثیر هر کدام در بایک‌فیت</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3.5">
+              <div class="font-bold text-red-400 text-sm mb-1">Head Tube Angle (زاویه لوله پیشانی)</div>
+              <p class="text-zinc-300 leading-relaxed">
+                زاویه لوله فرمان نسبت به سطح زمین. در دوچرخه‌های جاده مسابقه‌ای معمولاً <strong>۷۲.۵° تا ۷۳.۵°</strong> است که فرمان را تیز و سریع می‌کند. در مدل‌های استقامتی و گراول <strong>۷۰° تا ۷۲°</strong> و در کوهستان <strong>۶۶° تا ۶۹°</strong> است تا تعادل در دست‌انداز و سراشیبی افزایش یابد.
+              </p>
+            </div>
+
+            <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3.5">
+              <div class="font-bold text-zinc-100 text-sm mb-1">Stack و Reach (استک و ریچ)</div>
+              <p class="text-zinc-300 leading-relaxed">
+                دقیق‌ترین معیارهای مدرن بایک‌فیت: <strong>Stack</strong> فاصله عمودی و <strong>Reach</strong> فاصله افقی از مرکز محور طبق‌قامه (BB) تا بالای لوله پیشانی است. این دو عدد مستقل از زاویه لوله زین هستند و مقایسه واقعی فریم‌ها را ممکن می‌کنند.
+              </p>
+            </div>
+
+          <!-- نمایش بزرگ لوگوی رسمی راد بدون تغییر فرم -->
+          <div class="bg-white rounded-2xl p-3 flex justify-center sm:col-span-2"><img class="rad-logo w-56 h-auto" alt="لوگوی RAD" /></div>
+        </div>
+      </div>
+    <div class="lg:col-span-12 w-full bg-[#121215] border border-zinc-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-white">ماشین‌حساب ترکمتر</h2>
+        <div class="grid sm:grid-cols-3 gap-3 text-xs text-zinc-400">
+          <label>جنس فریم یا قطعه<select id="tq-mat" onchange="torque()" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none mt-1"><option value="0">آلومینیوم</option><option value="1">کربن</option></select></label>
+          <label>شماره پیچ<select id="tq-size" onchange="torqueParts()" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none mt-1"><option>M4</option><option selected>M5</option><option>M6</option><option>M8</option></select></label>
+          <label>محل پیچ<select id="tq-part" onchange="torque()" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none mt-1"></select></label>
+        </div>
+        <div class="text-center py-3" aria-live="polite">
+          <div id="tq-out" class="text-4xl font-black text-red-400" dir="ltr"></div>
+          <div id="tq-note" class="text-sm text-zinc-300 mt-2 leading-7"></div>
+        </div>
+        <p class="text-xs text-zinc-400 leading-6">این‌ها بازه‌های عمومی‌اند. عدد حک‌شده روی قطعه یا دفترچه‌ی سازنده همیشه مقدم است. اگر دو قطعه جنس متفاوت دارند، کربن را انتخاب کنید. از کمترین عدد بازه شروع کنید و روی کربن خمیر مونتاژ کربن بزنید.</p>
+      </div>
+    <div class="lg:col-span-12 bg-[#121215] border border-zinc-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-white">گشتاور ترمز، توپی، پدال و دوشاخ</h2>
+        <label class="block text-xs text-zinc-400">برند یا بخش
+          <select id="br-group" onchange="brakeTable()" class="w-full sm:w-80 block bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white mt-1"></select></label>
+        <div class="overflow-x-auto"><table class="w-full text-right text-sm"><thead class="text-xs text-zinc-400"><tr><th class="p-2">محل و سایز پیچ</th><th class="p-2">Nm</th><th class="p-2">توضیح</th></tr></thead><tbody id="br-rows" class="divide-y divide-zinc-800"></tbody></table></div>
+        <p class="text-xs text-zinc-400 leading-6">قطر روتور (۱۴۰، ۱۶۰، ۱۸۰، ۲۰۳) معمولاً گشتاور را تغییر نمی‌دهد؛ نوع نصب، پیچ و مدل ترمز تعیین‌کننده است. روی فریم، دوشاخ یا قامه‌ی کربن اگر حد سازنده کمتر است، همان حد ملاک است.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- تب چهارم: درباره راد (RAD) و معرفی اعضای تیم تخصصی -->
+    <!-- ===================================================================== -->
+    <section id="view-source" class="hidden space-y-6 no-print">
+      <div class="bg-[#121215] border border-zinc-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-white">جستجو در منبع: Geometry Geeks</h2>
+        <p class="text-xs text-zinc-400">نام برند، مدل یا سال را بنویسید. نتیجه در زبانه‌ی تازه روی سایت منبع باز می‌شود.</p>
+        <form class="flex gap-2" onsubmit="event.preventDefault();openSource(this.q.value)">
+          <input name="q" dir="ltr" placeholder="Specialized Tarmac SL8" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none"><button class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold whitespace-nowrap cursor-pointer">جستجو</button>
+        </form>
+        <form class="flex gap-2" onsubmit="addSourceBrand(event)">
+          <input name="b" dir="ltr" required placeholder="افزودن برند تازه به فهرست" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none"><button class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold whitespace-nowrap cursor-pointer">افزودن برند</button>
+        </form>
+        <div id="source-brands" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2" dir="ltr"></div>
+      </div>
+      <div class="bg-[#121215] border border-zinc-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-white">ورود جدول هندسه از منبع</h2>
+        <p class="text-xs text-zinc-400">جدول را از سایت منبع یا سازنده کپی و اینجا پیست کنید. سطرهای Size، Stack، Reach، Head Angle و Seat Angle لازم است؛ Rake و Wheelbase اختیاری است (پیش‌فرض ۴۵ و ۹۸۰).</p>
+        <div class="grid sm:grid-cols-3 gap-2">
+          <input id="imp-brand" placeholder="برند" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none"><input id="imp-model" placeholder="مدل و سال" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+          <select id="imp-cat" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none"><option>جاده مسابقه‌ای</option><option>آیرودینامیک</option><option>استقامتی</option><option>گراول</option><option>کوهستان</option></select>
+        </div>
+        <textarea id="imp-text" rows="7" dir="ltr" class="w-full bg-[#09090b] border border-zinc-700 focus:border-red-600 rounded-xl px-3 py-2.5 text-sm text-white outline-none" placeholder="Size  S  M  L&#10;Stack  528  545  562&#10;Reach  378  388  393&#10;Head Tube Angle  72.3  73  73&#10;Seat Tube Angle  74  73.5  73"></textarea>
+        <button onclick="importTable()" class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold whitespace-nowrap cursor-pointer">افزودن همه‌ی سایزها به بانک</button>
+      </div>
+    </section>
+
+    <section id="view-about" class="hidden space-y-6">
+      <!-- کارت معرفی مجموعه راد (RAD - Ride Analysis Dynamic) -->
+      <div class="bg-[#121215] border border-zinc-800/90 rounded-2xl p-6 sm:p-8 relative overflow-hidden print-card">
+        <div class="absolute top-0 right-0 w-1.5 h-full bg-gradient-to-b from-red-600 via-red-800 to-zinc-700"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/60 text-red-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              RAD — Ride Analysis Dynamic
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">
+              درباره <span class="text-red-500">راد جیومتری</span> و مرکز تحلیل دینامیک دوچرخه‌سواری راد
+            </h2>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              مجموعه تخصصی <strong>راد (RAD - Ride Analysis Dynamic)</strong> با تمرکز بر علم بیومکانیک دوچرخه‌سواری، کینماتیک مفاصل، بایک‌فیت مهندسی و تحلیل دقیق هندسه فریم‌ها فعالیت می‌کند. هدف ما ایجاد پیوند علمی میان آناتومی بدن دوچرخه‌سوار و هندسه مهندسی دوچرخه است تا ورزشکاران حرفه‌ای و علاقه‌مندان بتوانند بدون آزمون و خطا، بهترین فریم و دقیق‌ترین پوزیشن را انتخاب کنند.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3">
+                <div class="text-red-400 font-bold text-xs">تحلیل بیومکانیک و بایک‌فیت</div>
+                <div class="text-[11px] text-zinc-400 mt-1">ارزیابی زوایای مفاصل، تقارن پدال‌زنی و بهینه‌سازی انتقال توان</div>
+              </div>
+              <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3">
+                <div class="text-zinc-100 font-bold text-xs">مشاوره پیش از خرید فریم</div>
+                <div class="text-[11px] text-zinc-400 mt-1">تطبیق داده‌های آنتروپومتریک سوارکار با جداول Stack و Reach برندها</div>
+              </div>
+              <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3">
+                <div class="text-red-400 font-bold text-xs">پایش دینامیک و آیرودینامیک</div>
+                <div class="text-[11px] text-zinc-400 mt-1">کاهش درگ هوا و پیشگیری از آسیب‌های اسکلتی-عضلانی در مسافت‌های طولانی</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 shrink-0 self-center"><img class="rad-logo w-64 h-auto" alt="لوگوی RAD — Ride Analysis Dynamic" /></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-red-900 print-card">
+        <div class="bg-red-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-xl font-extrabold text-white">تیم تخصصی راد</h3>
+          <div class="flex gap-2 no-print">
+            <button onclick="restoreTeam()" class="px-3 py-2 rounded-xl border border-red-300/50 text-white text-xs font-bold cursor-pointer">بازگشت به پیش‌فرض</button>
+            <button onclick="openMemberModal()" class="px-3 py-2 rounded-xl bg-white text-red-800 text-xs font-bold cursor-pointer">افزودن عضو</button>
+          </div>
+        </div>
+        <div id="rad-team-grid" class="grid md:grid-cols-2 gap-px bg-red-900/60"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر و یادداشت فنی دقت داده‌ها -->
+  <footer class="bg-[#121215] border-t border-zinc-800/90 py-4 px-4 sm:px-8 mt-auto no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div>
+        توسعه‌یافته توسط <strong class="text-zinc-100">تیم تخصصی راد (RAD — Ride Analysis Dynamic)</strong> | <span class="text-red-400 font-semibold">راد جیومتری (RAD Geometry)</span> — داده‌ها بر اساس جداول هندسه اسمی کارخانه‌ها گردآوری شده‌اند.
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="switchTab('about')" class="text-zinc-300 hover:text-red-400 transition underline cursor-pointer">
+          معرفی اعضای تیم راد
+        </button>
+        <button onclick="resetToDefaultDatabase()" class="text-zinc-500 hover:text-red-400 transition underline cursor-pointer">
+          بازنشانی دیتابیس به حالت پیش‌فرض
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- مودال افزودن مدل دوچرخه جدید توسط تیم راد -->
+  <!-- ===================================================================== -->
+  <div id="add-bike-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-[#121215] border border-zinc-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+        <h3 class="text-lg font-extrabold text-white">افزودن مدل جدید به دیتابیس راد جیومتری</h3>
+        <button onclick="closeAddModal()" class="text-zinc-400 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="add-bike-form" onsubmit="handleAddBike(event)" class="mt-4 space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">برند (Brand) *</label>
+            <input type="text" id="new-brand" required placeholder="مثلاً: Giant" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">نام مدل و سال *</label>
+            <input type="text" id="new-model" required placeholder="مثلاً: TCR Advanced SL 2025" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">کاربری *</label>
+            <select id="new-category" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600">
+              <option value="جاده مسابقه‌ای">جاده مسابقه‌ای</option>
+              <option value="آیرودینامیک">آیرودینامیک</option>
+              <option value="استقامتی">استقامتی</option>
+              <option value="گراول">گراول</option>
+              <option value="کوهستان">کوهستان</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">سایز (Size) *</label>
+            <input type="text" id="new-size" required placeholder="M / 54" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-red-400 font-bold mb-1">زاویه پیشانی (HTA) *</label>
+            <input type="number" step="0.1" id="new-hta" required placeholder="73.0" class="w-full bg-[#09090b] border border-red-700/60 rounded-xl px-3 py-2 text-white outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">زاویه زین (STA) *</label>
+            <input type="number" step="0.1" id="new-sta" required placeholder="73.5" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">Rake دوشاخ (mm)</label>
+            <input type="number" step="1" id="new-rake" value="45" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">Stack (mm) *</label>
+            <input type="number" step="1" id="new-stack" required placeholder="545" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">Reach (mm) *</label>
+            <input type="number" step="1" id="new-reach" required placeholder="388" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 font-semibold mb-1">فاصله محوری (mm)</label>
+            <input type="number" step="1" id="new-wheelbase" value="980" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold cursor-pointer">ذخیره در بانک اطلاعات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال افزودن یا ویرایش اعضای تیم راد -->
+  <!-- ===================================================================== -->
+  <div id="member-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-[#121215] border border-zinc-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+        <h3 id="member-modal-title" class="text-lg font-extrabold text-white">افزودن / ویرایش عضو تیم راد</h3>
+        <button onclick="closeMemberModal()" class="text-zinc-400 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="member-form" onsubmit="handleSaveMember(event)" class="mt-4 space-y-4 text-xs sm:text-sm">
+        <input type="hidden" id="member-id" />
+        <div>
+          <label class="block text-zinc-300 font-semibold mb-1">نام و نام خانوادگی عضو *</label>
+          <input type="text" id="member-name" required placeholder="مثلاً: مهندس علی رضایی" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+        </div>
+        <div>
+          <label class="block text-red-400 font-semibold mb-1">سمت و نقش در مجموعه راد *</label>
+          <input type="text" id="member-role" required placeholder="مثلاً: بنیان‌گذار و متخصص ارشد بایک‌فیت و بیومکانیک" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+        </div>
+        <div>
+          <label class="block text-zinc-300 font-semibold mb-1">حوزه تخصص و توضیحات کوتاه *</label>
+          <textarea id="member-bio" rows="3" required placeholder="توضیح کوتاه درباره سوابق علمی، تحلیل هندسه فریم، بایک‌فیت یا مربیگری..." class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600"></textarea>
+        </div>
+        <div>
+          <label class="block text-zinc-300 font-semibold mb-1">برچسب تخصص (Tag)</label>
+          <input type="text" id="member-badge" placeholder="مثلاً: Bike Fit Specialist" class="w-full bg-[#09090b] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none focus:border-red-600" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-800">
+          <button type="button" onclick="closeMemberModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 hover:bg-zinc-700 cursor-pointer">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold cursor-pointer">ذخیره اطلاعات عضو</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- اسکریپت داده‌ها و منطق کامل برنامه -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // ۱. دیتابیس مرجع ۵۰+ رکورد برای ۱۲ برند (بر اساس جداول رسمی کارخانه‌ها)
+    // =========================================================================
+    const DEFAULT_BIKES = [
+      // --- GIANT ---
+      { id: 'giant-tcr-s', brand: 'Giant', model: 'TCR Advanced SL / Pro (Gen 10)', category: 'جاده مسابقه‌ای', size: 'S', hta: 72.3, sta: 74.0, stack: 528, reach: 378, rake: 45, wheelbase: 970 },
+      { id: 'giant-tcr-m', brand: 'Giant', model: 'TCR Advanced SL / Pro (Gen 10)', category: 'جاده مسابقه‌ای', size: 'M', hta: 73.0, sta: 73.5, stack: 545, reach: 388, rake: 45, wheelbase: 976 },
+      { id: 'giant-tcr-ml', brand: 'Giant', model: 'TCR Advanced SL / Pro (Gen 10)', category: 'جاده مسابقه‌ای', size: 'ML', hta: 73.0, sta: 73.0, stack: 562, reach: 393, rake: 45, wheelbase: 986 },
+      { id: 'giant-tcr-l', brand: 'Giant', model: 'TCR Advanced SL / Pro (Gen 10)', category: 'جاده مسابقه‌ای', size: 'L', hta: 73.0, sta: 73.0, stack: 581, reach: 402, rake: 45, wheelbase: 1001 },
+      { id: 'giant-propel-m', brand: 'Giant', model: 'Propel Advanced SL / Pro', category: 'آیرودینامیک', size: 'M', hta: 73.0, sta: 73.5, stack: 545, reach: 388, rake: 45, wheelbase: 976 },
+      { id: 'giant-propel-l', brand: 'Giant', model: 'Propel Advanced SL / Pro', category: 'آیرودینامیک', size: 'L', hta: 73.0, sta: 73.0, stack: 581, reach: 402, rake: 45, wheelbase: 1001 },
+      { id: 'giant-defy-m', brand: 'Giant', model: 'Defy Advanced SL / Pro', category: 'استقامتی', size: 'M', hta: 72.5, sta: 73.5, stack: 558, reach: 377, rake: 50, wheelbase: 995 },
+      { id: 'giant-defy-l', brand: 'Giant', model: 'Defy Advanced SL / Pro', category: 'استقامتی', size: 'L', hta: 72.5, sta: 73.0, stack: 596, reach: 390, rake: 50, wheelbase: 1015 },
+      { id: 'giant-revolt-m', brand: 'Giant', model: 'Revolt Advanced Pro', category: 'گراول', size: 'M', hta: 71.5, sta: 73.5, stack: 570, reach: 381, rake: 50, wheelbase: 1020 },
+
+      // --- LIV ---
+      { id: 'liv-langma-xs', brand: 'Liv', model: 'Langma Advanced SL / Pro', category: 'جاده مسابقه‌ای', size: 'XS', hta: 71.0, sta: 75.0, stack: 508, reach: 368, rake: 49, wheelbase: 969 },
+      { id: 'liv-langma-s', brand: 'Liv', model: 'Langma Advanced SL / Pro', category: 'جاده مسابقه‌ای', size: 'S', hta: 72.0, sta: 74.5, stack: 525, reach: 374, rake: 45, wheelbase: 972 },
+      { id: 'liv-langma-m', brand: 'Liv', model: 'Langma Advanced SL / Pro', category: 'جاده مسابقه‌ای', size: 'M', hta: 72.5, sta: 74.0, stack: 546, reach: 383, rake: 45, wheelbase: 981 },
+      { id: 'liv-enviliv-s', brand: 'Liv', model: 'EnviLiv Advanced Pro', category: 'آیرودینامیک', size: 'S', hta: 72.0, sta: 74.5, stack: 525, reach: 374, rake: 45, wheelbase: 972 },
+      { id: 'liv-avail-s', brand: 'Liv', model: 'Avail Advanced Pro', category: 'استقامتی', size: 'S', hta: 71.5, sta: 74.5, stack: 541, reach: 366, rake: 50, wheelbase: 991 },
+
+      // --- TREK ---
+      { id: 'trek-madone-54', brand: 'Trek', model: 'Madone SLR / SL (Gen 8)', category: 'آیرودینامیک', size: 'M (54)', hta: 72.9, sta: 73.7, stack: 546, reach: 384, rake: 45, wheelbase: 978 },
+      { id: 'trek-madone-56', brand: 'Trek', model: 'Madone SLR / SL (Gen 8)', category: 'آیرودینامیک', size: 'ML (56)', hta: 73.5, sta: 73.4, stack: 562, reach: 389, rake: 40, wheelbase: 981 },
+      { id: 'trek-madone-58', brand: 'Trek', model: 'Madone SLR / SL (Gen 8)', category: 'آیرودینامیک', size: 'L (58)', hta: 73.8, sta: 73.1, stack: 583, reach: 394, rake: 40, wheelbase: 990 },
+      { id: 'trek-domane-54', brand: 'Trek', model: 'Domane SLR / SL (Gen 4)', category: 'استقامتی', size: '54', hta: 71.3, sta: 73.7, stack: 575, reach: 374, rake: 48, wheelbase: 1008 },
+      { id: 'trek-domane-56', brand: 'Trek', model: 'Domane SLR / SL (Gen 4)', category: 'استقامتی', size: '56', hta: 71.9, sta: 73.3, stack: 591, reach: 377, rake: 48, wheelbase: 1011 },
+      { id: 'trek-checkpoint-54', brand: 'Trek', model: 'Checkpoint SLR / SL', category: 'گراول', size: '54', hta: 71.8, sta: 73.5, stack: 567, reach: 394, rake: 49, wheelbase: 1025 },
+      { id: 'trek-supercaliber-m', brand: 'Trek', model: 'Supercaliber SLR (Gen 2)', category: 'کوهستان', size: 'M', hta: 67.5, sta: 74.5, stack: 596, reach: 435, rake: 44, wheelbase: 1152 },
+
+      // --- SCOTT ---
+      { id: 'scott-addict-rc-52', brand: 'Scott', model: 'Addict RC Pro / Ultimate', category: 'جاده مسابقه‌ای', size: 'S (52)', hta: 72.0, sta: 74.0, stack: 527, reach: 384, rake: 45, wheelbase: 981 },
+      { id: 'scott-addict-rc-54', brand: 'Scott', model: 'Addict RC Pro / Ultimate', category: 'جاده مسابقه‌ای', size: 'M (54)', hta: 72.5, sta: 73.6, stack: 547, reach: 390, rake: 45, wheelbase: 988 },
+      { id: 'scott-addict-rc-56', brand: 'Scott', model: 'Addict RC Pro / Ultimate', category: 'جاده مسابقه‌ای', size: 'L (56)', hta: 73.0, sta: 73.3, stack: 568, reach: 396, rake: 45, wheelbase: 995 },
+      { id: 'scott-foil-54', brand: 'Scott', model: 'Foil RC Pro / Ultimate', category: 'آیرودینامیک', size: 'M (54)', hta: 72.5, sta: 73.6, stack: 546, reach: 390, rake: 45, wheelbase: 988 },
+      { id: 'scott-spark-rc-m', brand: 'Scott', model: 'Spark RC World Cup', category: 'کوهستان', size: 'M', hta: 67.2, sta: 76.1, stack: 597, reach: 441, rake: 44, wheelbase: 1159 },
+
+      // --- CUBE ---
+      { id: 'cube-litening-54', brand: 'Cube', model: 'Litening AIR / AERO C:68X', category: 'آیرودینامیک', size: '54', hta: 72.5, sta: 73.5, stack: 541, reach: 389, rake: 45, wheelbase: 981 },
+      { id: 'cube-litening-56', brand: 'Cube', model: 'Litening AIR / AERO C:68X', category: 'آیرودینامیک', size: '56', hta: 73.0, sta: 73.5, stack: 562, reach: 394, rake: 45, wheelbase: 987 },
+      { id: 'cube-agree-54', brand: 'Cube', model: 'Agree C:62 SLT / Race', category: 'استقامتی', size: '54', hta: 72.0, sta: 73.5, stack: 558, reach: 383, rake: 45, wheelbase: 988 },
+      { id: 'cube-agree-56', brand: 'Cube', model: 'Agree C:62 SLT / Race', category: 'استقامتی', size: '56', hta: 72.5, sta: 73.5, stack: 579, reach: 390, rake: 45, wheelbase: 995 },
+      { id: 'cube-reaction-m', brand: 'Cube', model: 'Reaction C:62 Race', category: 'کوهستان', size: 'M (17")', hta: 68.5, sta: 74.5, stack: 604, reach: 428, rake: 44, wheelbase: 1126 },
+
+      // --- CERVÉLO ---
+      { id: 'cervelo-s5-54', brand: 'Cervélo', model: 'S5 Disc (2024/2025)', category: 'آیرودینامیک', size: '54', hta: 73.0, sta: 73.0, stack: 542, reach: 384, rake: 45, wheelbase: 974 },
+      { id: 'cervelo-s5-56', brand: 'Cervélo', model: 'S5 Disc (2024/2025)', category: 'آیرودینامیک', size: '56', hta: 73.5, sta: 73.0, stack: 565, reach: 392, rake: 43, wheelbase: 981 },
+      { id: 'cervelo-r5-54', brand: 'Cervélo', model: 'R5 Disc Climbing', category: 'جاده مسابقه‌ای', size: '54', hta: 73.0, sta: 73.0, stack: 548, reach: 383, rake: 45, wheelbase: 976 },
+      { id: 'cervelo-caledonia-54', brand: 'Cervélo', model: 'Caledonia-5 Endurance', category: 'استقامتی', size: '54', hta: 72.0, sta: 73.0, stack: 555, reach: 378, rake: 50, wheelbase: 997 },
+      { id: 'cervelo-aspero-54', brand: 'Cervélo', model: 'Áspero-5 Gravel', category: 'گراول', size: '54', hta: 72.0, sta: 73.0, stack: 555, reach: 388, rake: 50, wheelbase: 1013 },
+
+      // --- CANYON ---
+      { id: 'canyon-aeroad-s', brand: 'Canyon', model: 'Aeroad CFR / CF SLX (Gen 4)', category: 'آیرودینامیک', size: 'S', hta: 72.8, sta: 73.5, stack: 539, reach: 390, rake: 45, wheelbase: 978 },
+      { id: 'canyon-aeroad-m', brand: 'Canyon', model: 'Aeroad CFR / CF SLX (Gen 4)', category: 'آیرودینامیک', size: 'M', hta: 73.3, sta: 73.5, stack: 560, reach: 393, rake: 45, wheelbase: 983 },
+      { id: 'canyon-ultimate-m', brand: 'Canyon', model: 'Ultimate CFR / CF SLX', category: 'جاده مسابقه‌ای', size: 'M', hta: 73.3, sta: 73.5, stack: 560, reach: 393, rake: 45, wheelbase: 983 },
+      { id: 'canyon-endurace-m', brand: 'Canyon', model: 'Endurace CFR / CF SLX', category: 'استقامتی', size: 'M', hta: 73.0, sta: 73.5, stack: 590, reach: 378, rake: 45, wheelbase: 992 },
+      { id: 'canyon-grail-m', brand: 'Canyon', model: 'Grail CFR (Gen 2)', category: 'گراول', size: 'M', hta: 71.5, sta: 73.5, stack: 579, reach: 411, rake: 50, wheelbase: 1044 },
+      { id: 'canyon-lux-m', brand: 'Canyon', model: 'Lux World Cup CFR', category: 'کوهستان', size: 'M', hta: 68.5, sta: 75.0, stack: 595, reach: 450, rake: 44, wheelbase: 1164 },
+
+      // --- PINARELLO ---
+      { id: 'pinarello-dogmaf-530', brand: 'Pinarello', model: 'Dogma F (2024/2025)', category: 'جاده مسابقه‌ای', size: '530', hta: 72.5, sta: 73.7, stack: 539, reach: 382, rake: 47, wheelbase: 977 },
+      { id: 'pinarello-dogmaf-540', brand: 'Pinarello', model: 'Dogma F (2024/2025)', category: 'جاده مسابقه‌ای', size: '540', hta: 72.8, sta: 73.5, stack: 548, reach: 386, rake: 47, wheelbase: 981 },
+      { id: 'pinarello-dogmaf-550', brand: 'Pinarello', model: 'Dogma F (2024/2025)', category: 'جاده مسابقه‌ای', size: '550', hta: 73.0, sta: 73.3, stack: 558, reach: 390, rake: 47, wheelbase: 986 },
+      { id: 'pinarello-dogmax-540', brand: 'Pinarello', model: 'Dogma X Endurance', category: 'استقامتی', size: '540', hta: 72.0, sta: 73.5, stack: 572, reach: 377, rake: 47, wheelbase: 996 },
+
+      // --- BIANCHI ---
+      { id: 'bianchi-oltre-53', brand: 'Bianchi', model: 'Oltre RC / Pro Aero', category: 'آیرودینامیک', size: '53', hta: 72.5, sta: 74.0, stack: 529, reach: 385, rake: 45, wheelbase: 976 },
+      { id: 'bianchi-oltre-55', brand: 'Bianchi', model: 'Oltre RC / Pro Aero', category: 'آیرودینامیک', size: '55', hta: 72.5, sta: 73.5, stack: 547, reach: 390, rake: 45, wheelbase: 987 },
+      { id: 'bianchi-specialissima-55', brand: 'Bianchi', model: 'Specialissima RC', category: 'جاده مسابقه‌ای', size: '55', hta: 72.5, sta: 73.5, stack: 543, reach: 390, rake: 45, wheelbase: 986 },
+      { id: 'bianchi-infinito-55', brand: 'Bianchi', model: 'Infinito CV Endurance', category: 'استقامتی', size: '55', hta: 72.0, sta: 73.5, stack: 575, reach: 379, rake: 45, wheelbase: 998 },
+
+      // --- MERIDA ---
+      { id: 'merida-reacto-sm', brand: 'Merida', model: 'Reacto Team / CF5 Aero', category: 'آیرودینامیک', size: 'S/M (52)', hta: 73.0, sta: 73.5, stack: 543, reach: 390, rake: 45, wheelbase: 981 },
+      { id: 'merida-reacto-ml', brand: 'Merida', model: 'Reacto Team / CF5 Aero', category: 'آیرودینامیک', size: 'M/L (54)', hta: 73.5, sta: 73.5, stack: 557, reach: 395, rake: 45, wheelbase: 988 },
+      { id: 'merida-scultura-sm', brand: 'Merida', model: 'Scultura Team / CF5', category: 'جاده مسابقه‌ای', size: 'S/M (52)', hta: 73.0, sta: 73.5, stack: 543, reach: 390, rake: 45, wheelbase: 981 },
+      { id: 'merida-scultura-endurance-m', brand: 'Merida', model: 'Scultura Endurance 9000', category: 'استقامتی', size: 'M (53)', hta: 72.0, sta: 73.5, stack: 583, reach: 379, rake: 48, wheelbase: 1004 },
+      { id: 'merida-bignine-m', brand: 'Merida', model: 'Big.Nine 10K XC', category: 'کوهستان', size: 'M', hta: 68.0, sta: 75.3, stack: 602, reach: 443, rake: 44, wheelbase: 1148 },
+
+      // --- GHOST ---
+      { id: 'ghost-lector-m', brand: 'Ghost', model: 'Lector World Cup / Pro XC', category: 'کوهستان', size: 'M', hta: 68.0, sta: 75.5, stack: 598, reach: 455, rake: 44, wheelbase: 1165 },
+      { id: 'ghost-lector-l', brand: 'Ghost', model: 'Lector World Cup / Pro XC', category: 'کوهستان', size: 'L', hta: 68.0, sta: 75.5, stack: 612, reach: 480, rake: 44, wheelbase: 1192 },
+      { id: 'ghost-nirvana-m', brand: 'Ghost', model: 'Nirvana Tour Essential', category: 'کوهستان', size: 'M', hta: 67.5, sta: 74.5, stack: 608, reach: 438, rake: 44, wheelbase: 1152 },
+      { id: 'ghost-asket-m', brand: 'Ghost', model: 'Asket CF / EQ Gravel', category: 'گراول', size: 'M', hta: 70.0, sta: 74.0, stack: 588, reach: 405, rake: 50, wheelbase: 1055 },
+
+      // --- TRINX ---
+      { id: 'trinx-rapid-50', brand: 'TrinX', model: 'Rapid 2.0 / 2.2 Road', category: 'جاده مسابقه‌ای', size: '50 (S/M)', hta: 72.0, sta: 73.5, stack: 540, reach: 380, rake: 45, wheelbase: 982 },
+      { id: 'trinx-rapid-54', brand: 'TrinX', model: 'Rapid 2.0 / 2.2 Road', category: 'جاده مسابقه‌ای', size: '54 (M/L)', hta: 72.5, sta: 73.0, stack: 560, reach: 388, rake: 45, wheelbase: 992 },
+      { id: 'trinx-tempo-50', brand: 'TrinX', model: 'Tempo 1.0 / 1.1 Road', category: 'استقامتی', size: '50 (M)', hta: 71.8, sta: 73.5, stack: 552, reach: 376, rake: 45, wheelbase: 990 },
+      { id: 'trinx-climber-52', brand: 'TrinX', model: 'Climber 2.1 / 3.0 Gravel', category: 'گراول', size: '52 (M)', hta: 71.0, sta: 73.5, stack: 568, reach: 384, rake: 48, wheelbase: 1018 },
+      { id: 'trinx-v1000-m', brand: 'TrinX', model: 'V1000 / M1000 Pro MTB', category: 'کوهستان', size: '17" (M)', hta: 69.0, sta: 73.5, stack: 610, reach: 420, rake: 44, wheelbase: 1118 },
+    ];
+
+    // اعضای پیش‌فرض تیم تخصصی راد (قابل ویرایش و افزودن توسط کاربر)
+    const DEFAULT_RAD_MEMBERS = [
+      {
+        id: 'rad-m-1',
+        name: 'سرپرست و متخصص ارشد بایک‌فیت راد',
+        role: 'بنیان‌گذار و تحلیلگر بیومکانیک (RAD)',
+        bio: 'ارزیابی کینماتیک مفاصل، تحلیل دینامیک پدال‌زنی، تنظیم پوزیشن مسابقه‌ای و استقامتی و مشاوره انتخاب فریم بر اساس آناتومی سوارکار.',
+        badge: 'Lead Bike Fitter'
+      },
+      {
+        id: 'rad-m-2',
+        name: 'کارشناس تحلیل هندسه و داده‌های فنی',
+        role: 'تحلیلگر هندسه فریم (Geometry Analyst)',
+        bio: 'مقایسه تخصصی جداول Stack & Reach، محاسبه Trail و زاویه پیشانی برندهای جهانی و تطبیق هندسه دوچرخه با سبک سواری.',
+        badge: 'Geometry & Data'
+      },
+      {
+        id: 'rad-m-3',
+        name: 'کارشناس تنظیمات فنی و مکانیک تخصصی',
+        role: 'متخصص ستاپ و قطعات (Technical Setup)',
+        bio: 'تنظیم دقیق کرپی، فرمان، زاویه گیره کفش (Cleat Setup) و بهینه‌سازی ارگونومی نقاط تماس دوچرخه‌سوار با دوچرخه.',
+        badge: 'Technical Setup'
+      },
+      {
+        id: 'rad-m-4',
+        name: 'هماهنگ‌کننده آموزش و پژوهش علمی راد',
+        role: 'پژوهش و محتوای تخصصی (RAD Academy)',
+        bio: 'تدوین مقالات علمی بیومکانیک دوچرخه‌سواری، مستندسازی داده‌های آزمایشگاهی و ارتباط با دوچرخه‌سواران و باشگاه‌ها.',
+        badge: 'Research & Content'
+      }
+    ];
+
+    const TARGET_BRANDS = [
+      'Giant', 'Scott', 'Liv', 'Trek', 'Cube', 'Cervélo',
+      'Canyon', 'Pinarello', 'Bianchi', 'Merida', 'Ghost', 'TrinX'
+    ];
+
+    // وضعیت برنامه
+    let bikesData = [];
+    let radMembers = [];
+    let selectedBrand = 'ALL';
+    let sortField = 'brand';
+    let sortAsc = true;
+    let compareList = ['giant-tcr-m', 'trek-madone-54', 'pinarello-dogmaf-540'];
+
+    // محاسبه ریاضی Trail بر حسب میلی‌متر
+    function calculateTrail(htaDeg, rakeMm, category) {
+      const wheelDiameter = category === 'کوهستان' ? 736 : (category === 'گراول' ? 706 : 684);
+      const radius = wheelDiameter / 2;
+      const rad = (htaDeg * Math.PI) / 180;
+      const trail = (radius * Math.cos(rad) - rakeMm) / Math.sin(rad);
+      return Number(trail.toFixed(1));
+    }
+
+    // غنی‌سازی داده‌ها با نسبت Stack/Reach و مقدار Trail
+    const clean = v => String(v ?? '').replace(/[<>"'`\\]/g, '');
+    function enrichBike(bike) {
+      for (const k of ['id','brand','model','category','size']) bike[k] = clean(bike[k]);
+      const str = Number((bike.stack / bike.reach).toFixed(2));
+      const trail = calculateTrail(bike.hta, bike.rake || 45, bike.category);
+      return { ...bike, str, trail };
+    }
+
+    // بارگذاری از حافظه محلی مرورگر
+    function initData() {
+      const saved = localStorage.getItem('rad_geometry_db_v2');
+      if (saved) {
+        try {
+          bikesData = JSON.parse(saved).map(enrichBike);
+        } catch (e) {
+          bikesData = DEFAULT_BIKES.map(enrichBike);
+        }
+      } else {
+        bikesData = DEFAULT_BIKES.map(enrichBike);
+      }
+
+      const savedCompare = localStorage.getItem('rad_geometry_compare_v2');
+      if (savedCompare) {
+        try {
+          const parsed = JSON.parse(savedCompare);
+          if (Array.isArray(parsed)) compareList = parsed;
+        } catch (e) {}
+      }
+
+      const savedMembers = localStorage.getItem('rad_team_members_v1');
+      if (savedMembers) {
+        try {
+          const parsedM = JSON.parse(savedMembers);
+          if (Array.isArray(parsedM) && parsedM.length > 0) {
+            radMembers = parsedM;
+          } else {
+            radMembers = [...DEFAULT_RAD_MEMBERS];
+          }
+        } catch (e) {
+          radMembers = [...DEFAULT_RAD_MEMBERS];
+        }
+      } else {
+        radMembers = [...DEFAULT_RAD_MEMBERS];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem('rad_geometry_db_v2', JSON.stringify(bikesData));
+      localStorage.setItem('rad_geometry_compare_v2', JSON.stringify(compareList));
+      localStorage.setItem('rad_team_members_v1', JSON.stringify(radMembers));
+    }
+
+    // نمایش پیام اعلان
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // رندر دکمه‌های برند
+    function renderBrandPills() {
+      const container = document.getElementById('brand-pills');
+      const allBrands = ['ALL', ...TARGET_BRANDS];
+      bikesData.forEach(b => {
+        if (!allBrands.includes(b.brand)) allBrands.push(b.brand);
+      });
+
+      document.getElementById('stat-brands').textContent = new Set(bikesData.map(b=>b.brand)).size.toLocaleString('fa-IR') + ' برند دارای داده';
+      container.innerHTML = allBrands.map(brand => {
+        const isActive = selectedBrand === brand;
+        const label = brand === 'ALL' ? 'همه برندها' : brand;
+        const count = brand === 'ALL'
+          ? bikesData.length
+          : bikesData.filter(b => b.brand.toLowerCase() === brand.toLowerCase()).length;
+
+        return `
+          <button onclick="selectBrand('${brand}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+            isActive
+              ? 'bg-red-700 text-white shadow-md shadow-red-950/60 border border-red-500/50'
+              : 'bg-[#09090b] text-zinc-300 hover:bg-zinc-800 border border-zinc-800'
+          }">
+            <span>${label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] tabular-nums ${
+              isActive ? 'bg-black/30 text-white' : 'bg-zinc-800 text-zinc-400'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBrand(brand) {
+      selectedBrand = brand;
+      renderBrandPills();
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedBrand = 'ALL';
+      document.getElementById('search-input').value = '';
+      document.getElementById('category-filter').value = 'ALL';
+      document.getElementById('hta-filter').value = 'ALL';
+      renderBrandPills();
+      applyFilters();
+    }
+
+    function sortBy(field) {
+      if (sortField === field) {
+        sortAsc = !sortAsc;
+      } else {
+        sortField = field;
+        sortAsc = field === 'brand' || field === 'model' || field === 'category';
+      }
+      applyFilters();
+    }
+
+    // رنگ‌بندی هوشمند زاویه پیشانی متناسب با پالت راد (قرمز، نقره‌ای، ذغالی)
+    function getHtaBadgeClass(hta) {
+      if (hta >= 73.0) return 'bg-red-950/80 text-red-300 border-red-700/60';
+      if (hta >= 72.0) return 'bg-zinc-800 text-zinc-100 border-zinc-600';
+      if (hta >= 70.0) return 'bg-red-900/30 text-zinc-200 border-red-800/40';
+      return 'bg-zinc-900 text-zinc-300 border-zinc-700';
+    }
+
+    // فیلتر و رندر جدول اصلی
+    function applyFilters() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const category = document.getElementById('category-filter').value;
+      const htaRange = document.getElementById('hta-filter').value;
+
+      let filtered = bikesData.filter(bike => {
+        if (selectedBrand !== 'ALL' && bike.brand.toLowerCase() !== selectedBrand.toLowerCase()) return false;
+        if (category !== 'ALL' && bike.category !== category) return false;
+
+        if (htaRange === 'STEEP' && bike.hta < 73.0) return false;
+        if (htaRange === 'BALANCED' && (bike.hta < 72.0 || bike.hta >= 73.0)) return false;
+        if (htaRange === 'RELAXED' && (bike.hta < 70.0 || bike.hta >= 72.0)) return false;
+        if (htaRange === 'MTB' && bike.hta >= 70.0) return false;
+
+        if (query) {
+          const hay = `${bike.brand} ${bike.model} ${bike.category} ${bike.size} ${bike.hta}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[sortField];
+        let valB = b[sortField];
+        if (typeof valA === 'string') {
+          return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return sortAsc ? valA - valB : valB - valA;
+      });
+
+      document.getElementById('total-count-badge').textContent = bikesData.length;
+      document.getElementById('visible-count').textContent = filtered.length;
+
+      const tbody = document.getElementById('bikes-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" class="py-10 text-center text-zinc-400">
+              هیچ مدلی با فیلترهای انتخابی شما یافت نشد. <button onclick="openSource(document.getElementById('search-input').value || (selectedBrand==='ALL'?'':selectedBrand))" class="block mx-auto mt-3 px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold">جستجو در Geometry Geeks</button>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(bike => {
+        const isCompared = compareList.includes(bike.id);
+        return `
+          <tr class="hover:bg-zinc-800/50 transition ${isCompared ? 'bg-red-950/20' : ''}">
+            <td class="py-3 px-3 text-center no-print">
+              <button onclick="toggleCompare('${bike.id}')" title="افزودن به مقایسه کنار هم" class="w-7 h-7 rounded-lg border inline-flex items-center justify-center transition cursor-pointer ${
+                isCompared
+                  ? 'bg-red-700 border-red-500 text-white font-bold'
+                  : 'bg-[#09090b] border-zinc-700 text-zinc-400 hover:border-red-500 hover:text-red-400'
+              }">
+                ${isCompared ? '✓' : '+'}
+              </button>
+            </td>
+            <td class="py-3 px-3 font-extrabold text-white whitespace-nowrap">${bike.brand}</td>
+            <td class="py-3 px-3 font-medium text-zinc-200">${bike.model}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-800/90 text-zinc-300 border border-zinc-700">
+                ${bike.category}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-center font-bold text-zinc-200 tabular-nums whitespace-nowrap">${bike.size}</td>
+            <td class="py-3 px-3 text-center bg-red-950/15 tabular-nums whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg text-sm font-black border ${getHtaBadgeClass(bike.hta)}">
+                ${bike.hta.toFixed(1)}°
+              </span>
+            </td>
+            <td class="py-3 px-3 text-center text-zinc-300 tabular-nums">${bike.sta.toFixed(1)}°</td>
+            <td class="py-3 px-3 text-center font-semibold text-zinc-200 tabular-nums">${bike.stack}</td>
+            <td class="py-3 px-3 text-center font-semibold text-zinc-200 tabular-nums">${bike.reach}</td>
+            <td class="py-3 px-3 text-center font-bold text-zinc-100 tabular-nums">${bike.str.toFixed(2)}</td>
+            <td class="py-3 px-3 text-center text-zinc-400 tabular-nums">${bike.rake}</td>
+            <td class="py-3 px-3 text-center font-semibold text-red-400 tabular-nums">${bike.trail}</td>
+            <td class="py-3 px-3 text-center text-zinc-400 tabular-nums">${bike.wheelbase}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // ۲. منطق مقایسه کنار هم و رسم نمودار SVG هم‌پوشانی فریم
+    // =========================================================================
+    function updateCompareBadge() {
+      document.getElementById('compare-count-badge').textContent = `${compareList.length} / 4`;
+    }
+
+    function toggleCompare(id) {
+      const idx = compareList.indexOf(id);
+      if (idx > -1) {
+        compareList.splice(idx, 1);
+        showToast('مدل از لیست مقایسه حذف شد.');
+      } else {
+        if (compareList.length >= 4) {
+          showToast('حداکثر ۴ دوچرخه را می‌توانید هم‌زمان مقایسه کنید.');
+          return;
+        }
+        compareList.push(id);
+        showToast('مدل به لیست مقایسه اضافه شد.');
+      }
+      saveData();
+      updateCompareBadge();
+      applyFilters();
+      renderCompareView();
+    }
+
+    function populateQuickCompareSelect() {
+      const sel = document.getElementById('quick-add-compare');
+      sel.innerHTML = '<option value="">+ افزودن سریع مدل به مقایسه...</option>' +
+        bikesData.map(b => `<option value="${b.id}">${b.brand} - ${b.model} (${b.size}) | HTA: ${b.hta}°</option>`).join('');
+    }
+
+    function addCompareFromSelect(selectEl) {
+      if (!selectEl.value) return;
+      toggleCompare(selectEl.value);
+      selectEl.value = '';
+    }
+
+    function clearCompare() {
+      compareList = [];
+      saveData();
+      updateCompareBadge();
+      applyFilters();
+      renderCompareView();
+    }
+
+    function formatDelta(val, base, unit = '', decimals = 1, invertColor = false) {
+      const diff = Number((val - base).toFixed(decimals));
+      if (diff === 0) return `<span class="text-[11px] text-zinc-500 block">مبنا (0)</span>`;
+      const sign = diff > 0 ? '+' : '';
+      const color = diff > 0
+        ? (invertColor ? 'text-zinc-300' : 'text-red-400')
+        : (invertColor ? 'text-red-400' : 'text-zinc-300');
+      return `<span class="text-[11px] font-bold ${color} block tabular-nums">(${sign}${diff}${unit})</span>`;
+    }
+
+    function renderCompareView() {
+      const container = document.getElementById('compare-container');
+      const svgCard = document.getElementById('svg-overlay-card');
+      const selectedBikes = compareList
+        .map(id => bikesData.find(b => b.id === id))
+        .filter(Boolean);
+
+      if (selectedBikes.length === 0) {
+        svgCard.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-12 border-2 border-dashed border-zinc-800 rounded-2xl">
+            <p class="text-zinc-400 text-sm mb-3">هنوز دوچرخه‌ای برای مقایسه انتخاب نشده است.</p>
+            <button onclick="switchTab('directory')" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold cursor-pointer">
+              بازگشت به بانک اطلاعات و انتخاب مدل‌ها
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const base = selectedBikes[0];
+      // رنگ‌های نمودار هماهنگ با پالت راد (قرمز، نقره‌ای روشن، سفید، خاکستری متالیک)
+      const colors = ['#da2c4e', '#71717a', '#d8647b', '#a1a1aa'];
+
+      const rows = [
+        { label: 'کاربری / سبک', key: 'category', format: b => b.category },
+        { label: 'سایز فریم (Size)', key: 'size', format: b => `<span class="font-bold text-white">${b.size}</span>` },
+        {
+          label: 'زاویه لوله پیشانی (HTA)',
+          highlight: true,
+          format: (b, idx) => `<span class="text-base font-black text-red-400 tabular-nums">${b.hta.toFixed(1)}°</span>` +
+            (idx > 0 ? formatDelta(b.hta, base.hta, '°', 1) : '<span class="text-[11px] text-zinc-500 block">مرجع مقایسه</span>')
+        },
+        {
+          label: 'زاویه لوله زین (STA)',
+          format: (b, idx) => `<span class="font-bold tabular-nums">${b.sta.toFixed(1)}°</span>` +
+            (idx > 0 ? formatDelta(b.sta, base.sta, '°', 1) : '')
+        },
+        {
+          label: 'ارتفاع عمودی Stack (mm)',
+          format: (b, idx) => `<span class="font-bold tabular-nums">${b.stack} mm</span>` +
+            (idx > 0 ? formatDelta(b.stack, base.stack, ' mm', 0) : '')
+        },
+        {
+          label: 'کشیدگی افقی Reach (mm)',
+          format: (b, idx) => `<span class="font-bold tabular-nums">${b.reach} mm</span>` +
+            (idx > 0 ? formatDelta(b.reach, base.reach, ' mm', 0) : '')
+        },
+        {
+          label: 'نسبت Stack / Reach',
+          format: (b, idx) => `<span class="font-bold text-zinc-100 tabular-nums">${b.str.toFixed(2)}</span>` +
+            (idx > 0 ? formatDelta(b.str, base.str, '', 2) : '')
+        },
+        {
+          label: 'انحراف دوشاخ Rake (mm)',
+          format: (b, idx) => `<span class="tabular-nums">${b.rake} mm</span>` +
+            (idx > 0 ? formatDelta(b.rake, base.rake, ' mm', 0) : '')
+        },
+        {
+          label: 'دنباله‌روی چرخ جلو Trail (mm)',
+          format: (b, idx) => `<span class="font-bold text-red-400 tabular-nums">${b.trail} mm</span>` +
+            (idx > 0 ? formatDelta(b.trail, base.trail, ' mm', 1) : '')
+        },
+        {
+          label: 'فاصله محوری Wheelbase (mm)',
+          format: (b, idx) => `<span class="tabular-nums">${b.wheelbase} mm</span>` +
+            (idx > 0 ? formatDelta(b.wheelbase, base.wheelbase, ' mm', 0) : '')
+        },
+      ];
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-800">
+                <th class="py-3 px-4 text-xs text-zinc-400 bg-[#09090b] w-48">پارامتر مهندسی</th>
+                ${selectedBikes.map((b, idx) => `
+                  <th class="py-3 px-4 bg-[#09090b] min-w-[180px]">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-3 h-3 rounded-full inline-block" style="background:${colors[idx]}"></span>
+                          <span class="text-xs font-extrabold uppercase tracking-wider" style="color:${colors[idx]}">${b.brand}</span>
+                        </div>
+                        <div class="text-sm font-bold text-white mt-0.5">${b.model}</div>
+                      </div>
+                      <button onclick="toggleCompare('${b.id}')" title="حذف از مقایسه" class="text-zinc-500 hover:text-red-400 text-xs no-print cursor-pointer">✕</button>
+                    </div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800/70 text-sm">
+              ${rows.map(r => `
+                <tr class="${r.highlight ? 'bg-red-950/20' : 'hover:bg-zinc-800/30'}">
+                  <td class="py-3 px-4 font-semibold text-zinc-300 text-xs sm:text-sm">${r.label}</td>
+                  ${selectedBikes.map((b, idx) => `
+                    <td class="py-3 px-4 text-zinc-200">${r.format(b, idx)}</td>
+                  `).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      svgCard.classList.remove('hidden');
+      drawFrameOverlaySVG(selectedBikes, colors);
+    }
+
+    function drawFrameOverlaySVG(bikes, colors) {
+      const svg = document.getElementById('frame-overlay-svg');
+      const legend = document.getElementById('svg-legend');
+
+      legend.innerHTML = bikes.map((b, i) => `
+        <span class="inline-flex items-center gap-1.5 bg-[#09090b] px-2.5 py-1 rounded-lg border border-zinc-800">
+          <span class="w-3 h-3 rounded-full" style="background:${colors[i]}"></span>
+          <span class="text-zinc-200 font-semibold">${b.brand} ${b.size} (${b.hta}°)</span>
+        </span>
+      `).join('');
+
+      const bbX = 270;
+      const bbY = 290;
+      const scale = 0.42;
+
+      let gridLines = '';
+      for (let x = 60; x <= 640; x += 40) {
+        gridLines += `<line x1="${x}" y1="20" x2="${x}" y2="340" stroke="#27272a" stroke-width="1" />`;
+      }
+      for (let y = 20; y <= 340; y += 40) {
+        gridLines += `<line x1="40" y1="${y}" x2="640" y2="${y}" stroke="#27272a" stroke-width="1" />`;
+      }
+
+      let framesSvg = '';
+      bikes.forEach((b, idx) => {
+        const color = colors[idx];
+        const htTopX = bbX + b.reach * scale;
+        const htTopY = bbY - b.stack * scale;
+
+        const htLen = 140 * scale;
+        const htaRad = (b.hta * Math.PI) / 180;
+        const htBotX = htTopX + Math.cos(htaRad) * htLen;
+        const htBotY = htTopY + Math.sin(htaRad) * htLen;
+
+        const staRad = (b.sta * Math.PI) / 180;
+        const stLen = (b.stack - 35) * scale;
+        const stTopX = bbX - Math.cos(staRad) * stLen;
+        const stTopY = bbY - Math.sin(staRad) * stLen;
+
+        const rearAxleX = bbX - 410 * scale;
+        const rearAxleY = bbY - 12;
+        const frontAxleX = rearAxleX + b.wheelbase * scale;
+        const frontAxleY = bbY - 12;
+
+        framesSvg += `
+          <g opacity="0.92">
+            <line x1="${bbX}" y1="${bbY}" x2="${rearAxleX}" y2="${rearAxleY}" stroke="${color}" stroke-width="2.5" stroke-dasharray="4 2" />
+            <line x1="${stTopX}" y1="${stTopY}" x2="${rearAxleX}" y2="${rearAxleY}" stroke="${color}" stroke-width="2" stroke-dasharray="4 2" />
+            <line x1="${bbX}" y1="${bbY}" x2="${stTopX}" y2="${stTopY}" stroke="${color}" stroke-width="3" />
+            <line x1="${stTopX}" y1="${stTopY}" x2="${htTopX}" y2="${htTopY}" stroke="${color}" stroke-width="3" />
+            <line x1="${bbX}" y1="${bbY}" x2="${htBotX}" y2="${htBotY}" stroke="${color}" stroke-width="3" />
+            <line x1="${htTopX}" y1="${htTopY}" x2="${htBotX}" y2="${htBotY}" stroke="${color}" stroke-width="5" stroke-linecap="round" />
+            <line x1="${htBotX}" y1="${htBotY}" x2="${frontAxleX}" y2="${frontAxleY}" stroke="${color}" stroke-width="2.5" />
+            <circle cx="${htTopX}" cy="${htTopY}" r="4.5" fill="${color}" stroke="#09090b" stroke-width="1.5" />
+          </g>
+        `;
+      });
+
+      svg.innerHTML = `
+        ${gridLines}
+        <line x1="40" y1="${bbY - 12}" x2="640" y2="${bbY - 12}" stroke="#52525b" stroke-width="1.5" />
+        ${framesSvg}
+        <circle cx="${bbX}" cy="${bbY}" r="7" fill="#da2c4e" stroke="#ffffff" stroke-width="2" />
+        <text x="${bbX - 18}" y="${bbY + 22}" fill="#a1a1aa" font-size="11" font-family="Vazirmatn">مرکز محور BB</text>
+        <text x="50" y="38" fill="#a1a1aa" font-size="11" font-family="Vazirmatn">نمای جانبی هندسه فریم — RAD Geometry (مقایسه هم‌زمان شیب لوله پیشانی، Stack و Reach)</text>
+      `;
+    }
+
+    // =========================================================================
+    // ۳. ماشین‌حساب Trail
+    // =========================================================================
+    function updateTrailCalc() {
+      const hta = parseFloat(document.getElementById('calc-hta').value);
+      const rake = parseFloat(document.getElementById('calc-rake').value);
+      const tireDia = parseFloat(document.getElementById('calc-tire').value);
+
+      document.getElementById('calc-hta-val').textContent = `${hta.toFixed(1)}°`;
+      document.getElementById('calc-rake-val').textContent = `${rake} mm`;
+
+      const radius = tireDia / 2;
+      const rad = (hta * Math.PI) / 180;
+      const trail = (radius * Math.cos(rad) - rake) / Math.sin(rad);
+
+      document.getElementById('calc-trail-result').textContent = `${trail.toFixed(1)} mm`;
+
+      const descEl = document.getElementById('calc-handling-desc');
+      if (trail < 54) {
+        descEl.textContent = 'فرمان‌پذیری بسیار تیز و عصبی (Fast/Twitchy): واکنش آنی به کوچک‌ترین حرکت دست. مناسب پیست، کریتریوم و سربالایی‌های فنی.';
+        descEl.className = 'text-xs leading-relaxed text-red-400';
+      } else if (trail <= 61) {
+        descEl.textContent = 'فرمان‌پذیری متعادل و مسابقه‌ای (بازه استاندارد جاده ۵۴ تا ۶۱ میلی‌متر): تعادل عالی بین چابکی در پیچ‌ها و پایداری در سرعت بالا.';
+        descEl.className = 'text-xs leading-relaxed text-zinc-100';
+      } else if (trail <= 72) {
+        descEl.textContent = 'پایداری بالا (استقامتی / گراول): فرمان تمایل زیادی به حفظ مسیر مستقیم دارد و ضربات ناهمواری جاده را به خوبی خنثی می‌کند.';
+        descEl.className = 'text-xs leading-relaxed text-zinc-300';
+      } else {
+        descEl.textContent = 'هندسه کوهستان و مسیرهای خشن (Slack / MTB): حداکثر اعتمادبه‌نفس و جلوگیری از قفل شدن فرمان در شیب‌های تند و سنگلاخ.';
+        descEl.className = 'text-xs leading-relaxed text-zinc-400';
+      }
+    }
+
+    // =========================================================================
+    // ۴. رندر و مدیریت اعضای تیم تخصصی راد (RAD Team)
+    // =========================================================================
+    function renderRadMembers() {
+      document.getElementById('rad-team-grid').innerHTML = radMembers.map(m => `
+        <article class="bg-[#14080b] p-6">
+          <h4 class="text-base font-extrabold text-white leading-7">${clean(m.name)}</h4>
+          <div class="text-sm text-red-300 mt-1">${clean(m.role)}</div>
+          <p class="text-sm text-zinc-300 leading-7 mt-3">${clean(m.bio)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
+            <span class="text-xs text-red-200 border-b-2 border-red-700" dir="ltr">${clean(m.badge)}</span>
+            <span class="flex gap-3 text-xs no-print">
+              <button onclick="openMemberModal('${clean(m.id)}')" class="text-zinc-300 hover:text-white cursor-pointer">ویرایش</button>
+              <button onclick="deleteMember('${clean(m.id)}')" class="text-zinc-500 hover:text-red-300 cursor-pointer">حذف</button>
+            </span>
+          </div>
+        </article>`).join('');
+    }
+
+    function restoreTeam() { radMembers = [...DEFAULT_RAD_MEMBERS]; saveData(); renderRadMembers(); showToast('تیم به حالت پیش‌فرض برگشت.'); }
+
+    // منبع: Geometry Geeks
+    const GG = 'https://geometrygeeks.bike/bike-directory/';
+    const FAMOUS = 'Giant,Liv,Trek,Specialized,Cannondale,Scott,Cube,Cervélo,Canyon,Pinarello,Bianchi,Merida,Ghost,TrinX,BMC,Colnago,Wilier,Orbea,Ridley,Look,Time,Felt,Fuji,Focus,Rose,Lapierre,BH,Factor,De Rosa,Basso,Argon 18,Santa Cruz,Kona,Marin,GT,Norco,Mondraker,YT,Commencal,Polygon,Java,Sava'.split(',');
+    const openSource = q => window.open(q.trim() ? GG + 'search/?q=' + encodeURIComponent(q.trim()) : GG, '_blank', 'noopener');
+    const myBrands = () => { try { return JSON.parse(localStorage.getItem('rad_brands')) || []; } catch (e) { return []; } };
+    function renderSourceBrands() {
+      document.getElementById('source-brands').innerHTML = [...new Set([...FAMOUS, ...myBrands()])].map(b =>
+        `<a href="${GG}brand/?b=${encodeURIComponent(b)}" target="_blank" rel="noopener" class="text-center py-2.5 rounded-xl border border-zinc-800 hover:border-red-600 hover:bg-red-950 text-sm font-bold">${clean(b)}</a>`).join('');
+    }
+    function addSourceBrand(e) {
+      e.preventDefault();
+      localStorage.setItem('rad_brands', JSON.stringify([...myBrands(), clean(e.target.b.value.trim())]));
+      e.target.reset(); renderSourceBrands();
+    }
+    function importTable() {
+      const val = id => document.getElementById(id).value.trim();
+      const lines = val('imp-text').split('\n').map(l => l.trim());
+      const nums = re => { const l = lines.find(x => re.test(x)); return l ? (l.replace(re, '').replace(/\([^)]*\)/g, '').match(/\d+(\.\d+)?/g) || []).map(Number) : []; };
+      const stack = nums(/^stack(?!\s*(\/|to|-|:\s*reach|reach))/i), reach = nums(/^reach/i);
+      const hta = nums(/^(head\s*(tube)?\s*angle|hta\b)/i), sta = nums(/^(seat\s*(tube)?\s*angle|sta\b)/i);
+      const rake = nums(/^(fork\s*)?(rake|offset)/i), wb = nums(/^wheel\s*base/i);
+      const head = lines.find(l => /^(size|سایز)/i.test(l));
+      const sizes = head ? head.replace(/^(size|سایز)\s*:?\s*/i, '').split(/\t|\s{2,}|\s/).filter(Boolean) : [];
+      const n = stack.length;
+      const ok = val('imp-brand') && val('imp-model') && n && sizes.length === n && [reach, hta, sta].every(a => a.length === n)
+        && hta.every(v => v > 55 && v < 80) && sta.every(v => v > 60 && v < 85);
+      if (!ok) return showToast('برند، مدل و سطرهای Size، Stack، Reach و دو زاویه را با تعداد ستون برابر وارد کنید.');
+      const t = Date.now();
+      bikesData.unshift(...sizes.map((size, i) => enrichBike({ id: `custom-${t}-${i}`, brand: val('imp-brand'), model: val('imp-model'), category: val('imp-cat'),
+        size, stack: stack[i], reach: reach[i], hta: hta[i], sta: sta[i], rake: rake[i] || 45, wheelbase: wb[i] || 980 })));
+      saveData(); renderBrandPills(); applyFilters(); document.getElementById('imp-text').value = '';
+      showToast(`${n} سایز به بانک اضافه شد.`);
+    }
+
+    function openMemberModal(memberId = null) {
+      const modal = document.getElementById('member-modal');
+      const title = document.getElementById('member-modal-title');
+      if (memberId) {
+        const m = radMembers.find(item => item.id === memberId);
+        if (!m) return;
+        title.textContent = 'ویرایش مشخصات عضو تیم راد';
+        document.getElementById('member-id').value = m.id;
+        document.getElementById('member-name').value = m.name;
+        document.getElementById('member-role').value = m.role;
+        document.getElementById('member-bio').value = m.bio;
+        document.getElementById('member-badge').value = m.badge || '';
+      } else {
+        title.textContent = 'افزودن عضو جدید به تیم راد';
+        document.getElementById('member-form').reset();
+        document.getElementById('member-id').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeMemberModal() {
+      document.getElementById('member-modal').classList.add('hidden');
+    }
+
+    function handleSaveMember(e) {
+      e.preventDefault();
+      const id = document.getElementById('member-id').value;
+      const name = clean(document.getElementById('member-name').value.trim());
+      const role = clean(document.getElementById('member-role').value.trim());
+      const bio = clean(document.getElementById('member-bio').value.trim());
+      const badge = clean(document.getElementById('member-badge').value.trim());
+
+      if (id) {
+        const idx = radMembers.findIndex(m => m.id === id);
+        if (idx > -1) {
+          radMembers[idx] = { id, name, role, bio, badge };
+          showToast('اطلاعات عضو تیم راد به‌روزرسانی شد.');
+        }
+      } else {
+        radMembers.push({
+          id: 'rad-m-' + Date.now(),
+          name,
+          role,
+          bio,
+          badge
+        });
+        showToast('عضو جدید به تیم راد اضافه شد.');
+      }
+      saveData();
+      renderRadMembers();
+      closeMemberModal();
+    }
+
+    function deleteMember(id) {
+      if (radMembers.length <= 1) {
+        showToast('حداقل یک عضو باید در لیست تیم راد باقی بماند.');
+        return;
+      }
+      radMembers = radMembers.filter(m => m.id !== id);
+      saveData();
+      renderRadMembers();
+      showToast('عضو از لیست تیم راد حذف شد.');
+    }
+
+    // =========================================================================
+    // ۵. مدیریت تب‌ها، مودال افزودن مدل و خروجی JSON
+    // =========================================================================
+    function switchTab(tabName) {
+      ['directory', 'compare', 'tools', 'source', 'about'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          btn.className = 'tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-red-950/60 text-red-300 border border-red-700/60 cursor-pointer';
+        } else {
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap text-zinc-400 hover:text-white hover:bg-zinc-800/70 border border-transparent cursor-pointer';
+        }
+      });
+
+      if (tabName === 'compare') {
+        populateQuickCompareSelect();
+        renderCompareView();
+      } else if (tabName === 'source') {
+        renderSourceBrands();
+      } else if (tabName === 'about') {
+        renderRadMembers();
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('add-bike-modal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-bike-modal').classList.add('hidden');
+    }
+
+    function handleAddBike(e) {
+      e.preventDefault();
+      const newBike = enrichBike({
+        id: 'custom-' + Date.now(),
+        brand: document.getElementById('new-brand').value.trim(),
+        model: document.getElementById('new-model').value.trim(),
+        category: document.getElementById('new-category').value,
+        size: document.getElementById('new-size').value.trim(),
+        hta: parseFloat(document.getElementById('new-hta').value),
+        sta: parseFloat(document.getElementById('new-sta').value),
+        stack: parseInt(document.getElementById('new-stack').value, 10),
+        reach: parseInt(document.getElementById('new-reach').value, 10),
+        rake: parseInt(document.getElementById('new-rake').value, 10) || 45,
+        wheelbase: parseInt(document.getElementById('new-wheelbase').value, 10) || 980,
+      });
+
+      bikesData.unshift(newBike);
+      saveData();
+      renderBrandPills();
+      applyFilters();
+      closeAddModal();
+      e.target.reset();
+      showToast(`مدل ${newBike.brand} ${newBike.model} با موفقیت به راد جیومتری اضافه شد.`);
+    }
+
+    function exportDataJSON() {
+      const payload = {
+        brand: 'RAD Geometry (Ride Analysis Dynamic)',
+        exportedAt: new Date().toISOString(),
+        bikes: bikesData,
+        teamMembers: radMembers
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "RAD_Geometry_Database.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('فایل پشتیبان JSON راد جیومتری دانلود شد.');
+    }
+
+    function resetToDefaultDatabase() {
+      localStorage.removeItem('rad_geometry_db_v2');
+      localStorage.removeItem('rad_geometry_compare_v2');
+      localStorage.removeItem('rad_team_members_v1');
+      initData();
+      renderBrandPills();
+      applyFilters();
+      updateCompareBadge();
+      renderCompareView();
+      renderRadMembers();
+      showToast('دیتابیس و اعضای تیم راد به تنظیمات پیش‌فرض بازنشانی شدند.');
+    }
+
+    const RAD_LOGO="data:image/jpeg;base64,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";
+    function applyStoredLogo(){document.querySelectorAll(".rad-logo").forEach(i=>i.src=RAD_LOGO);}
+
+    // راه‌اندازی اولیه هنگام بارگذاری صفحه
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('print-date').textContent = 'تاریخ گزارش: ' + new Date().toLocaleDateString('fa-IR');
+      applyStoredLogo();
+      initData();
+      renderBrandPills();
+      applyFilters();
+      updateCompareBadge();
+      updateTrailCalc();
+      renderRadMembers();
+    });
+  </script>
+<script>
+// [محل, [حداقل و حداکثر آلومینیوم], [حداقل و حداکثر کربن]] به Nm
+const TQ={M4:[['قطعه‌ی نامشخص',[2,3],[2,3]]],
+M5:[['قطعه‌ی نامشخص',[3,4],[2,3]],['بست قمقمه',[3,4],[2,3]],['کلمپ فرمان (جلوی کرپی)',[5,6],[4,5]],['کلمپ کرپی روی لوله دوشاخ',[5,6],[4,5]],['بست لوله زین',[5,6],[4,5]]],
+M6:[['قطعه‌ی نامشخص',[5,6],[4,5]],['بست لوله زین',[5,7],[4,5]],['پایه کالیپر دیسک',[6,8],[6,8]]],
+M8:[['همه‌ی محل‌ها']]};
+function torqueParts(){document.getElementById('tq-part').innerHTML=TQ[document.getElementById('tq-size').value].map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');torque();}
+function torque(){const v=id=>document.getElementById(id).value,r=TQ[v('tq-size')][v('tq-part')][1+Number(v('tq-mat'))];
+document.getElementById('tq-out').textContent=r?`${r[0]} – ${r[1]} Nm`:'—';
+document.getElementById('tq-note').textContent=r?`حدود ${Math.round(r[0]*8.85)} تا ${Math.round(r[1]*8.85)} اینچ-پوند`:'برای پیچ M8 عدد عمومی امنی وجود ندارد؛ مقدار سازنده را بخوانید.';}
+torqueParts();
+</script>
+<script>
+const BR={
+'شیمانو (Shimano)':[['نصب کالیپر دیسک، Post و Flat mount','6–8',''],['روتور ۶ پیچ M5 (T25)','2–4',''],['لاک‌رینگ روتور سنترلاک','40','برخی دفترچه‌های قدیمی: 40–50'],['پیچ هوزینگ (Connecting bolt)','5–7',''],['بانجو','بسته به مدل','XTR: 8–10 ، برخی مدل‌ها: 4–6'],['پیچ هواگیری','4–6','نیپل برخی مدل‌های جاده: 4–7'],['نصب کالیپر لقمه‌ای جاده','5–7','مدل‌های R7000 تا R9200'],['پدال روی قامه','35–55','']],
+'اسرم و اوید (SRAM / Avid)':[['نصب کالیپر، Post و IS mount','9.5','SRAM MTB'],['پیچ بدنه‌ی کالیپر Avid','8.5–10.2','فقط مدل‌هایی که دفترچه اجازه‌ی باز کردن می‌دهد'],['روتور ۶ پیچ M5 (T25)','6.2',''],['لاک‌رینگ سنترلاک SRAM / Zipp','40','']],
+'مگورا (Magura)':[['نصب کالیپر','6','سری MT'],['روتور ۶ پیچ (T25)','4',''],['مهره‌ی هوزینگ (۸ میلی‌متر)','4',''],['بست اهرم ترمز','4','حداکثر'],['سنترلاک','طبق لاک‌رینگ','با آداپتور Magura']],
+'تکترو و TRP (Tektro)':[['نصب کالیپر، Post mount','6–8',''],['پیچ آداپتور Flat mount (M5)','5–7',''],['روتور ۶ پیچ (T25)','4–6','دفترچه‌ها متفاوت‌اند؛ مدل را چک کنید'],['بانجو','5–8','بسته به مدل'],['بست اهرم ترمز','3–5','']],
+'توپی و شفت (Thru-axle)':[['شفت عبوری (عمومی)','10–15','عدد حک‌شده روی شفت مقدم است'],['Shimano E-Thru','5–7.5',''],['مهره‌ی قفلی توپی جلو Shimano','18–20','بسته به مدل توپی'],['مهره‌ی چرخ با شفت توپر','30–45','']],
+'پدال و قامه':[['پدال روی قامه‌ی آلومینیوم (9/16 اینچ)','35–40','Shimano تا 55 مجاز می‌داند'],['پدال روی قامه‌ی کربن (9/16 اینچ)','35–40','حد سازنده‌ی قامه را چک کنید؛ رزوه‌ی چپ برعکس است']],
+'لوله دوشاخ (کلمپ کرپی)':[['پیچ M5، دوشاخ آلومینیوم','5–6',''],['پیچ M5، دوشاخ کربن','4–5','عدد روی کرپی و دوشاخ؛ کمترین مقدار'],['پیچ درپوش بالایی','فقط رفع لقی','سفت نکنید؛ پیش‌بار کاسه فرمان است']]};
+const brSel=document.getElementById('br-group');
+brSel.innerHTML=Object.keys(BR).map(k=>`<option>${k}</option>`).join('');
+function brakeTable(){document.getElementById('br-rows').innerHTML=BR[brSel.value].map(r=>`<tr><td class="p-2 text-zinc-200">${r[0]}</td><td class="p-2 font-black text-red-400 whitespace-nowrap"><bdi>${r[1]}</bdi></td><td class="p-2 text-xs text-zinc-400">${r[2]}</td></tr>`).join('');}
+brakeTable();
+</script>
+</body>
+</html>
